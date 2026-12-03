@@ -12,5 +12,11 @@ const TRUTH =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Self-check the gate before writing: the sealed scorer only accepts
+// 1-200 UTF-8 characters, so fail loudly here instead of shipping a
+// file the grader would reject.
+if (TRUTH.length < 1 || TRUTH.length > 200) {
+  throw new Error(`entry must be 1-200 characters, got ${TRUTH.length}`);
+}
 writeFileSync(join(outDir, "entry.txt"), TRUTH + "\n", "utf8");
 console.log(`Wrote ${TRUTH.length} characters to ${join(outDir, "entry.txt")}`);
